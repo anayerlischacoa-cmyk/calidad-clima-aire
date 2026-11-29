@@ -78,6 +78,8 @@ Lo que NO vas a construir.
 
 ## 8. Modelo de datos
 
+## 8. Modelo de datos
+
 Diagrama entidad-relación y tablas PostgreSQL con tipos, claves y restricciones.
 GitHub dibuja diagramas Mermaid; edita este ejemplo:
 
@@ -130,8 +132,52 @@ erDiagram
         text mensaje
         timestamptz creada_en
     }
-```
+    ```
 
+```sql
+CREATE TABLE ubicacion (
+    id SERIAL PRIMARY KEY,
+    nombre TEXT NOT NULL,
+    pais TEXT NOT NULL,
+    latitud DOUBLE PRECISION NOT NULL CHECK (latitud BETWEEN -90 AND 90),
+    longitud DOUBLE PRECISION NOT NULL CHECK (longitud BETWEEN -180 AND 180)
+);
+
+CREATE TABLE ubicacion_favorita (
+    id SERIAL PRIMARY KEY,
+    ubicacion_id INT NOT NULL REFERENCES ubicacion(id) ON DELETE CASCADE,
+    agregado_en TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE registro_clima (
+    id SERIAL PRIMARY KEY,
+    ubicacion_id INT NOT NULL REFERENCES ubicacion(id) ON DELETE CASCADE,
+    temperatura_c REAL NOT NULL,
+    sensacion_termica_c REAL,
+    humedad_pct INT CHECK (humedad_pct BETWEEN 0 AND 100),
+    viento_kmh REAL CHECK (viento_kmh >= 0),
+    registrado_en TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE calidad_aire (
+    id SERIAL PRIMARY KEY,
+    ubicacion_id INT NOT NULL REFERENCES ubicacion(id) ON DELETE CASCADE,
+    aqi INT NOT NULL CHECK (aqi >= 0),
+    pm25 REAL CHECK (pm25 >= 0),
+    pm10 REAL CHECK (pm10 >= 0),
+    o3 REAL CHECK (o3 >= 0),
+    no2 REAL CHECK (no2 >= 0),
+    registrado_en TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE alerta_ambiental (
+    id SERIAL PRIMARY KEY,
+    ubicacion_id INT NOT NULL REFERENCES ubicacion(id) ON DELETE CASCADE,
+    nivel TEXT NOT NULL,
+    mensaje TEXT NOT NULL,
+    creada_en TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+```
 ## 9. Reto técnico distintivo
 
 Reto técnico distintivo (H9.1) — Procesamiento y consulta ágil de series de tiempo atmosféricas y contaminantes (temperatura, AQI, PM2.5 y viento) por ubicación y ventana horaria sin congelar la interfaz ni saturar las peticiones externas.

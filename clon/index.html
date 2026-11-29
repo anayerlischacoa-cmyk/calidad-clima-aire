@@ -1,19 +1,119 @@
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Recreación · Inicio</title>
-    <link rel="stylesheet" href="./styles.css" />
-  </head>
-  <body>
-    <header>
-      <!-- Tu marca, no la del sitio original -->
-    </header>
-    <main>
-      <!-- Pantalla 1 de 3 -->
-    </main>
-    <footer></footer>
-    <script src="./main.js"></script>
-  </body>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Encanto del cielo · Inicio</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge" aria-hidden="true">EC</span>
+      <div>
+        <h1>Encanto del cielo</h1>
+        <p class="brand-subtitle">Monitoreo de calidad del aire y clima</p>
+      </div>
+    </div>
+
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="./index.html" class="active">Inicio</a>
+      <a href="./pronostico.html">Pronóstico</a>
+      <a href="./ubicaciones.html">Ubicaciones</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Pantalla 1 de 3: Mapa interactivo y calidad del aire -->
+    <section class="controls-card" aria-label="Búsqueda y selección de capa">
+      <div class="search-row">
+        <label for="city-select" class="sr-only">Selecciona una ciudad</label>
+        <select id="city-select">
+          <option value="caracas">Caracas · Valle Central</option>
+          <option value="ocumare">Ocumare del Tuy · Valles del Tuy</option>
+          <option value="maracaibo">Maracaibo · Lago y Costa</option>
+        </select>
+
+        <label for="city-filter" class="sr-only">Buscar ubicación</label>
+        <input type="text" id="city-filter" placeholder="Buscar ciudad o zona..." />
+      </div>
+
+      <div class="layers-row" role="group" aria-label="Capas climáticas">
+        <button type="button" class="layer-btn active" data-layer="aqi">
+          Calidad del aire
+        </button>
+        <button type="button" class="layer-btn" data-layer="wind">
+          Viento
+        </button>
+        <button type="button" class="layer-btn" data-layer="temp">
+          Temperatura
+        </button>
+        <button type="button" class="layer-btn" data-layer="rain">
+          Lluvia
+        </button>
+      </div>
+    </section>
+
+    <section class="dashboard-grid" aria-label="Vista principal y métricas">
+      <article class="map-panel">
+        <div class="map-header">
+          <span class="pill" id="active-layer-label">Capa activa: Calidad del aire</span>
+          <span class="coords" id="coords-label">10.4806° N, 66.9036° O</span>
+        </div>
+
+        <div class="map-canvas-mock" id="map-visual">
+          <h2 id="location-title">Caracas</h2>
+          <p id="layer-summary">
+            Aire con ventilación moderada y visibilidad despejada.
+          </p>
+        </div>
+
+        <div class="scale-bar" aria-label="Escala de referencia">
+          <span>Óptimo</span>
+          <span>Moderado</span>
+          <span>Precaución</span>
+          <span>Alto</span>
+        </div>
+      </article>
+
+      <aside class="metrics-panel" aria-label="Indicadores actuales">
+        <h2>Estado actual</h2>
+
+        <div class="aqi-highlight">
+          <span class="aqi-label">Índice AQI</span>
+          <strong class="aqi-value" id="aqi-value">38</strong>
+          <span class="status-badge good" id="aqi-status">Bueno</span>
+        </div>
+
+        <ul class="metrics-list">
+          <li>
+            <span>Temperatura</span>
+            <strong id="metric-temp">26 °C</strong>
+          </li>
+          <li>
+            <span>Viento</span>
+            <strong id="metric-wind">14 km/h · E</strong>
+          </li>
+          <li>
+            <span>PM2.5</span>
+            <strong id="metric-pm25">9.2 µg/m³</strong>
+          </li>
+          <li>
+            <span>Humedad</span>
+            <strong id="metric-humidity">68%</strong>
+          </li>
+        </ul>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Encanto del cielo · Sprint 1 · Calidad del aire y clima</p>
+  </footer>
+
+  <script src="./main.js"></script>
+</body>
+
 </html>
