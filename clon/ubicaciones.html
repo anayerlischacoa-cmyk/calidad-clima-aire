@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Encanto del cielo · Ubicaciones y Avisos</title>
+    <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-badge" aria-hidden="true">EC</span>
+            <div>
+                <h1>Encanto del cielo</h1>
+                <p class="brand-subtitle">Ubicaciones monitoreadas y avisos ambientales</p>
+            </div>
+        </div>
+
+        <nav class="nav-links" aria-label="Navegación principal">
+            <a href="./index.html">Inicio</a>
+            <a href="./pronostico.html">Pronóstico</a>
+            <a href="./ubicaciones.html" class="active">Ubicaciones</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- Pantalla 3 de 3: Ubicaciones guardadas y avisos -->
+        <section class="controls-card" aria-label="Filtro de ubicaciones">
+            <h2>Ubicaciones monitoreadas</h2>
+            <div class="search-row" style="margin-top: 12px; margin-bottom: 0;">
+                <label for="locations-search" class="sr-only">Filtrar ubicaciones</label>
+                <input type="text" id="locations-search" placeholder="Filtrar por ciudad o estado..." />
+            </div>
+        </section>
+
+        <section class="dashboard-grid" aria-label="Listado y avisos">
+            <article class="map-panel">
+                <h3>Zonas activas</h3>
+                <ul class="metrics-list" id="saved-locations-list" style="margin-top: 14px;">
+                    <li>
+                        <span><strong>Caracas</strong> · Valle Central</span>
+                        <strong>AQI 38 · 26 °C</strong>
+                    </li>
+                    <li>
+                        <span><strong>Ocumare del Tuy</strong> · Miranda</span>
+                        <strong>AQI 44 · 29 °C</strong>
+                    </li>
+                    <li>
+                        <span><strong>Maracaibo</strong> · Zulia</span>
+                        <strong>AQI 56 · 33 °C</strong>
+                    </li>
+                </ul>
+            </article>
+
+            <aside class="metrics-panel" aria-label="Avisos ambientales">
+                <h2>Avisos de calidad del aire</h2>
+                <ul class="metrics-list" style="margin-top: 14px;">
+                    <li>
+                        <span>Ventilación diurna estable en zonas urbanas</span>
+                        <strong>Informativo</strong>
+                    </li>
+                    <li>
+                        <span>Seguimiento de calor y brisa costera en Maracaibo</span>
+                        <strong>Moderado</strong>
+                    </li>
+                </ul>
+            </aside>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Encanto del cielo · Sprint 1 · Ubicaciones y avisos</p>
+    </footer>
+
+    <script src="./main.js"></script>
+</body>
+
+</html>

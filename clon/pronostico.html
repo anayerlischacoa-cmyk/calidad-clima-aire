@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Encanto del cielo · Pronóstico y Contaminantes</title>
+    <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-badge" aria-hidden="true">EC</span>
+            <div>
+                <h1>Encanto del cielo</h1>
+                <p class="brand-subtitle">Pronóstico atmosférico y contaminantes</p>
+            </div>
+        </div>
+
+        <nav class="nav-links" aria-label="Navegación principal">
+            <a href="./index.html">Inicio</a>
+            <a href="./pronostico.html" class="active">Pronóstico</a>
+            <a href="./ubicaciones.html">Ubicaciones</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- Pantalla 2 de 3: Pronóstico por franjas y detalle de contaminantes -->
+        <section class="controls-card" aria-label="Selector de ciudad para pronóstico">
+            <h2>Pronóstico y calidad del aire por zona</h2>
+            <div class="search-row" style="margin-top: 12px; margin-bottom: 0;">
+                <label for="forecast-city-select" class="sr-only">Elige una ciudad</label>
+                <select id="forecast-city-select">
+                    <option value="caracas">Caracas · Valle Central</option>
+                    <option value="ocumare">Ocumare del Tuy · Valles del Tuy</option>
+                    <option value="maracaibo">Maracaibo · Lago y Costa</option>
+                </select>
+            </div>
+        </section>
+
+        <section class="dashboard-grid" aria-label="Contaminantes y pronóstico">
+            <article class="map-panel">
+                <div class="map-header">
+                    <span class="pill" id="forecast-zone-pill">Zona: Caracas</span>
+                    <span class="coords" id="forecast-update-label">Actualización local</span>
+                </div>
+
+                <h3>Pronóstico por franjas</h3>
+                <ul class="metrics-list" id="forecast-slots" style="margin-top: 14px;">
+                    <li>
+                        <span>Mañana (08:00)</span>
+                        <strong>22 °C · AQI 34 (Bueno)</strong>
+                    </li>
+                    <li>
+                        <span>Tarde (14:00)</span>
+                        <strong>28 °C · AQI 42 (Bueno)</strong>
+                    </li>
+                    <li>
+                        <span>Noche (20:00)</span>
+                        <strong>23 °C · AQI 36 (Bueno)</strong>
+                    </li>
+                </ul>
+            </article>
+
+            <aside class="metrics-panel" aria-label="Concentración de contaminantes">
+                <h2>Contaminantes</h2>
+                <ul class="metrics-list" style="margin-top: 14px;">
+                    <li>
+                        <span>PM2.5</span>
+                        <strong id="pollutant-pm25">9.2 µg/m³</strong>
+                    </li>
+                    <li>
+                        <span>PM10</span>
+                        <strong id="pollutant-pm10">18.4 µg/m³</strong>
+                    </li>
+                    <li>
+                        <span>Ozono (O₃)</span>
+                        <strong id="pollutant-o3">41 ppb</strong>
+                    </li>
+                    <li>
+                        <span>Dióxido de nitrógeno (NO₂)</span>
+                        <strong id="pollutant-no2">12 ppb</strong>
+                    </li>
+                </ul>
+            </aside>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Encanto del cielo · Sprint 1 · Pronóstico y contaminantes</p>
+    </footer>
+
+    <script src="./main.js"></script>
+</body>
+
+</html>
