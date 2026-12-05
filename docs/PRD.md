@@ -80,15 +80,14 @@ Lo que NO vas a construir.
 
 ## 8. Modelo de datos
 
-Diagrama entidad-relación y tablas PostgreSQL con tipos, claves y restricciones.
-GitHub dibuja diagramas Mermaid; edita este ejemplo:
-
 ```mermaid
 erDiagram
     UBICACION ||--o{ REGISTRO_CLIMA : reporta
     UBICACION ||--o{ CALIDAD_AIRE : mide
     UBICACION ||--o{ ALERTA_AMBIENTAL : genera
     UBICACION ||--o{ UBICACION_FAVORITA : agrupa
+    UBICACION ||--o{ UBICACION_ETIQUETA : clasifica
+    ETIQUETA ||--o{ UBICACION_ETIQUETA : asocia
 
     UBICACION {
         int id PK
@@ -132,7 +131,20 @@ erDiagram
         text mensaje
         timestamptz creada_en
     }
-    ```
+
+    ETIQUETA {
+        int id PK
+        text nombre
+        text categoria
+    }
+
+    UBICACION_ETIQUETA {
+        int id PK
+        int ubicacion_id FK
+        int etiqueta_id FK
+        timestamptz asignada_en
+    }
+```
 
 ```sql
 CREATE TABLE ubicacion (
@@ -176,6 +188,20 @@ CREATE TABLE alerta_ambiental (
     nivel TEXT NOT NULL,
     mensaje TEXT NOT NULL,
     creada_en TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE etiqueta (
+    id SERIAL PRIMARY KEY,
+    nombre TEXT NOT NULL UNIQUE,
+    categoria TEXT NOT NULL
+);
+
+CREATE TABLE ubicacion_etiqueta (
+    id SERIAL PRIMARY KEY,
+    ubicacion_id INT NOT NULL REFERENCES ubicacion(id) ON DELETE CASCADE,
+    etiqueta_id INT NOT NULL REFERENCES etiqueta(id) ON DELETE CASCADE,
+    asignada_en TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    UNIQUE (ubicacion_id, etiqueta_id)
 );
 ```
 ## 9. Reto técnico distintivo
