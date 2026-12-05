@@ -1,26 +1,17 @@
+// Acceso a datos (SQL) para el recurso ubicaciones.
+// Usa consultas parametrizadas ($1, $2, …) para impedir inyección SQL.
 import type { Pool } from '../shared/db.ts';
+import type {
+    ActualizarUbicacionInput,
+    CrearUbicacionInput,
+    Ubicacion,
+} from './ubicacion.model.ts';
 
-export interface Ubicacion {
-    id: number;
-    nombre: string;
-    pais: string;
-    latitud: number;
-    longitud: number;
-}
-
-export interface CrearUbicacionInput {
-    nombre: string;
-    pais: string;
-    latitud: number;
-    longitud: number;
-}
-
-export interface ActualizarUbicacionInput {
-    nombre: string;
-    pais: string;
-    latitud: number;
-    longitud: number;
-}
+export type {
+    ActualizarUbicacionInput,
+    CrearUbicacionInput,
+    Ubicacion,
+};
 
 export interface UbicacionRepository {
     list(): Promise<Ubicacion[]>;
@@ -30,47 +21,49 @@ export interface UbicacionRepository {
     remove(id: number): Promise<boolean>;
 }
 
-const COLUMNAS = 'id, nombre, pais, latitud, longitud';
-
 export function createUbicacionRepository(pool: Pool): UbicacionRepository {
     return {
         async list() {
-            const result = await pool.query<Ubicacion>(
-                `SELECT ${COLUMNAS} FROM ubicacion ORDER BY id ASC`
+            const { rows } = await pool.query<Ubicacion>(
+                `SELECT id, nombre, pais, latitud, longitud
+         FROM ubicacion
+         ORDER BY id ASC`
             );
-            return result.rows;
+            return rows;
         },
 
-        async findById(id: number) {
-            const result = await pool.query<Ubicacion>(
-                `SELECT ${COLUMNAS} FROM ubicacion WHERE id = $1`,
+        async findById(id) {
+            const { rows } = await pool.query<Ubicacion>(
+                `SELECT id, nombre, pais, latitud, longitud
+         FROM ubicacion
+         WHERE id = $1`,
                 [id]
             );
-            return result.rows[0] ?? null;
+            return rows[0] ?? null;
         },
 
-        async create(input: CrearUbicacionInput) {
-            const result = await pool.query<Ubicacion>(
+        async create({ nombre, pais, latitud, longitud }) {
+            const { rows } = await pool.query<Ubicacion>(
                 `INSERT INTO ubicacion (nombre, pais, latitud, longitud)
          VALUES ($1, $2, $3, $4)
-         RETURNING ${COLUMNAS}`,
-                [input.nombre, input.pais, input.latitud, input.longitud]
+         RETURNING id, nombre, pais, latitud, longitud`,
+                [nombre, pais, latitud, longitud]
             );
-            return result.rows[0];
+            return rows[0]!;
         },
 
-        async update(id: number, input: ActualizarUbicacionInput) {
-            const result = await pool.query<Ubicacion>(
+        async update(id, { nombre, pais, latitud, longitud }) {
+            const { rows } = await pool.query<Ubicacion>(
                 `UPDATE ubicacion
-         SET nombre = $1, pais = $2, latitud = $3, longitud = $4
-         WHERE id = $5
-         RETURNING ${COLUMNAS}`,
-                [input.nombre, input.pais, input.latitud, input.longitud, id]
+         SET nombre = $2, pais = $3, latitud = $4, longitud = $5
+         WHERE id = $1
+         RETURNING id, nombre, pais, latitud, longitud`,
+                [id, nombre, pais, latitud, longitud]
             );
-            return result.rows[0] ?? null;
+            return rows[0] ?? null;
         },
 
-        async remove(id: number) {
+        async remove(id) {
             const result = await pool.query(
                 'DELETE FROM ubicacion WHERE id = $1',
                 [id]
