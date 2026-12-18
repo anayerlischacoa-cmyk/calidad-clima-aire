@@ -69,6 +69,6 @@ export function createUbicacionRepository(pool: Pool): UbicacionRepository {
                 [id]
             );
             return (result.rowCount ?? 0) > 0;
-        },
+        }
     };
 }
